@@ -1,0 +1,105 @@
+{
+  "mode": "seed",
+  "spec_clock": "2026-12-11",
+  "spec_timezone": "Asia/Calcutta",
+  "generated_at": "2026-12-11T00:00:00Z",
+  "sports": {
+    "soccer": {
+      "competitions": {
+        "premier-league": [
+          "2015-16"
+        ],
+        "la-liga": [
+          "2015-16"
+        ],
+        "bundesliga": [
+          "2015-16"
+        ],
+        "serie-a": [
+          "2015-16"
+        ],
+        "ligue-1": [
+          "2015-16"
+        ],
+        "uefa-champions-league": [
+          "2015-16"
+        ],
+        "uefa-europa-league": [
+          "2015-16"
+        ],
+        "uefa-conference-league": [
+          "2021-22"
+        ],
+        "uefa-european-championship": [
+          "2016"
+        ],
+        "fifa-world-cup": [
+          "2018"
+        ],
+        "copa-america": [
+          "2016"
+        ],
+        "uefa-nations-league": [
+          "2018-19"
+        ],
+        "international-friendlies": [
+          "2015-16"
+        ]
+      }
+    },
+    "cricket": {
+      "competitions": {
+        "indian-premier-league": [
+          "2016"
+        ],
+        "odi": [
+          "2017",
+          "2019"
+        ],
+        "icc-cricket-world-cup": [
+          "2019"
+        ],
+        "icc-champions-trophy": [
+          "2017"
+        ],
+        "t20i": [
+          "2021"
+        ],
+        "icc-t20-world-cup": [
+          "2021"
+        ],
+        "test": [
+          "2019"
+        ],
+        "world-test-championship": [
+          "2019-21"
+        ]
+      }
+    },
+    "f1": {
+      "competitions": {
+        "world-championship": [
+          "2015",
+          "2024"
+        ]
+      }
+    },
+    "tennis": {
+      "competitions": {
+        "australian-open": [
+          "2016"
+        ],
+        "roland-garros": [
+          "2015"
+        ],
+        "wimbledon": [
+          "2018",
+          "2019"
+        ],
+        "us-open": [
+          "2018"
+        ]
+      }
+    }
+  }
+}
