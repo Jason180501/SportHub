@@ -23,4 +23,4 @@ The dev server binds to `127.0.0.1:3847`. `npm run build` validates the seed fir
 
 ## Data
 
-Seed files live in `data/seed/`. Competition ids and season rules live in `data/catalog.ts`. See `DATA_SOURCES.md` for what was transcribed and what was left out. The seed is under 2 MB on purpose. Women’s cricket is out of this version. Countable soccer team stats are stored as home and away splits, with the unsuffixed name as the match total. Possession’s unsuffixed field is the home percentage.
+Seed files live in `data/seed/`. The five domestic soccer leagues contain every played match from 2015-16. Premier League rows include possession, cards, fouls, offsides, tackles, interceptions, and formations when the league feed recorded them. La Liga, Bundesliga, Serie A, and Ligue 1 rows include scores, fouls, and cards. Other competitions are still a sample. Competition ids and season rules live in `data/catalog.ts`. See `DATA_SOURCES.md`. Women’s cricket is out of this version. Countable soccer team stats are stored as home and away splits, with the unsuffixed name as the match total. Possession’s unsuffixed field is the home percentage.

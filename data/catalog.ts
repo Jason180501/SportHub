@@ -303,7 +303,22 @@ export function competitionName(id: string, season?: string): string {
   return competition.name;
 }
 
-export function sampleCaption(competition: Competition): string {
+const LOADED_LEAGUES = new Set([
+  "premier-league",
+  "la-liga",
+  "bundesliga",
+  "serie-a",
+  "ligue-1",
+]);
+
+export function sampleCaption(competition: Competition, seasons: readonly string[] = []): string {
+  if (LOADED_LEAGUES.has(competition.id) && seasons.length > 1) {
+    const span = `${seasons[0]} through ${seasons[seasons.length - 1]}`;
+    if (competition.id === "premier-league") {
+      return `Played matches ${span}. Possession, cards, fouls, offsides, tackles, interceptions, and formations come from the Premier League match feed. Player of the match and managers are not published there.`;
+    }
+    return `Played matches ${span}. Scores, fouls, and cards are filled. Possession, offsides, tackles, interceptions, formations, managers, and player of the match are not in this source.`;
+  }
   return `Sample seed. Target coverage is ${competition.targetWindow}.`;
 }
 
@@ -342,7 +357,7 @@ export function compareSeasons(a: string, b: string): number {
 
 export const ATTRIBUTION: Record<SportId, string> = {
   soccer:
-    "Upstream for a later ingest: football-data.org and API-Football. This table is a small transcription, not that feed.",
+    "Premier League match feed for that league's scores and team stats. football-data.co.uk for La Liga, Bundesliga, Serie A, and Ligue 1 scores, fouls, and cards. International competitions are still a sample.",
   cricket:
     "Upstream for a later ingest: Cricsheet. This table transcribes match, innings, and card rows, not a ball-by-ball feed.",
   f1: "Upstream for a later ingest: Jolpica-F1. This table is a small transcription of session results, not that feed.",

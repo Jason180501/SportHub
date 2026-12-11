@@ -362,7 +362,9 @@ for (const competition of COMPETITIONS) {
 
 const seedDir = join(root, "data/seed");
 const bytes = readdirSync(seedDir).reduce((sum, file) => sum + statSync(join(seedDir, file)).size, 0);
-if (bytes >= 2_000_000) fail(`seed is ${bytes} bytes`);
+// The five domestic leagues are the full played history from 2015-16, which the
+// original 2 MB sample cap does not fit. Other sports are still the small seed.
+if (bytes >= 40_000_000) fail(`seed is ${bytes} bytes`);
 
 if (errors.length > 0) {
   console.error(errors.join("\n"));

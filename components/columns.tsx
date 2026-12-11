@@ -4,6 +4,14 @@ import type { Row } from "@/lib/types";
 
 const scoreClass = "font-semibold tabular-nums tracking-tight text-[var(--sport)]";
 
+function statColumn(header: string, field: string): ResultColumn<Row> {
+  return {
+    header,
+    align: "right",
+    cell: (row) => <span className="tabular-nums">{countText(row[field])}</span>,
+  };
+}
+
 export function soccerColumns(dataset: boolean): ResultColumn<Row>[] {
   const columns: ResultColumn<Row>[] = [
     {
@@ -35,15 +43,32 @@ export function soccerColumns(dataset: boolean): ResultColumn<Row>[] {
   ];
   if (dataset) {
     columns.push(
-      {
-        header: "Goal difference",
-        align: "right",
-        cell: (row) => <span className="tabular-nums">{countText(row.goal_difference)}</span>,
-      },
+      statColumn("Goal difference", "goal_difference"),
       {
         header: "Possession",
         align: "right",
         cell: (row) => <span className="tabular-nums">{percentText(row.possession)}</span>,
+      },
+      statColumn("Yellow cards", "yellow_cards"),
+      statColumn("Red cards", "red_cards"),
+      statColumn("Fouls", "fouls"),
+      statColumn("Offsides", "offsides"),
+      statColumn("Tackles", "tackles"),
+      statColumn("Interceptions", "interceptions"),
+      { header: "Player of the match", cell: (row) => text(row.motm) },
+      {
+        header: "Formations",
+        cell: (row) =>
+          row.home_formation == null && row.away_formation == null
+            ? text(null)
+            : `${text(row.home_formation)} / ${text(row.away_formation)}`,
+      },
+      {
+        header: "Managers",
+        cell: (row) =>
+          row.home_manager == null && row.away_manager == null
+            ? text(null)
+            : `${text(row.home_manager)} / ${text(row.away_manager)}`,
       },
     );
   }

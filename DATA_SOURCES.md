@@ -6,7 +6,7 @@ Licenses for those feeds were not cleared for redistribution. Do not copy a full
 
 | Sport | Intended upstream | What this repo stores instead |
 | --- | --- | --- |
-| Soccer | football-data.org for results. API-Football for possession, cards, fouls, and the other counting stats when a later ingest has a key. | One played match per competition id in `data/seed/soccer_matches.json`. Advanced stats are null where the transcription has no source. |
+| Soccer | Premier League's public match feed for Premier League scores, possession, cards, fouls, offsides, tackles, interceptions, and formations. football-data.co.uk result files for La Liga, Bundesliga, Serie A, and Ligue 1 scores, fouls, and cards. | Every played match in those five leagues from 2015-16, in `data/seed/soccer_matches.json`. Stats the file does not publish stay null. The other soccer competitions are still one sample match each. Betting odds from football-data.co.uk are not stored. |
 | Cricket | Cricsheet, men’s internationals and the IPL. | Match, innings, batting, and bowling rows. Deliveries were used only to compute those rows, then discarded. There is no ball table. |
 | Formula 1 | Jolpica-F1, the maintained Ergast successor: race, qualifying, sprint, and sprint qualifying. | Driver-session rows for the 2015 Australian Grand Prix and the 2024 Chinese Grand Prix. No telemetry and no practice. |
 | Tennis | Public slam main-draw files in the style of the Sackmann match files. | Five main-draw matches and their set rows. Those repositories are not copied into this repo. |

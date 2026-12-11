@@ -1,16 +1,13 @@
-import cricketBatting from "@/data/seed/cricket_batting.json";
-import cricketBowling from "@/data/seed/cricket_bowling.json";
-import cricketInnings from "@/data/seed/cricket_innings.json";
-import cricketMatches from "@/data/seed/cricket_matches.json";
-import f1Results from "@/data/seed/f1_session_results.json";
-import soccerMatches from "@/data/seed/soccer_matches.json";
-import tennisMatches from "@/data/seed/tennis_matches.json";
-import tennisSets from "@/data/seed/tennis_sets.json";
-import manifestJson from "@/data/manifest.json";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { SportId } from "@/data/catalog";
 import { compareSeasons } from "@/data/catalog";
 import type { TableName } from "@/lib/fields";
 import type { Row } from "@/lib/types";
+
+function readSeed<T>(file: string): T {
+  return JSON.parse(readFileSync(join(process.cwd(), "data", "seed", file), "utf8")) as T;
+}
 
 export type Manifest = {
   mode: "seed" | "full";
@@ -20,17 +17,19 @@ export type Manifest = {
   sports: Record<string, { competitions: Record<string, string[]> }>;
 };
 
-export const manifest = manifestJson as Manifest;
+export const manifest = JSON.parse(
+  readFileSync(join(process.cwd(), "data", "manifest.json"), "utf8"),
+) as Manifest;
 
 export const tables: Record<TableName, Row[]> = {
-  soccer_matches: soccerMatches as unknown as Row[],
-  cricket_matches: cricketMatches as unknown as Row[],
-  cricket_innings: cricketInnings as unknown as Row[],
-  cricket_batting: cricketBatting as unknown as Row[],
-  cricket_bowling: cricketBowling as unknown as Row[],
-  f1_session_results: f1Results as unknown as Row[],
-  tennis_matches: tennisMatches as unknown as Row[],
-  tennis_sets: tennisSets as unknown as Row[],
+  soccer_matches: readSeed<Row[]>("soccer_matches.json"),
+  cricket_matches: readSeed<Row[]>("cricket_matches.json"),
+  cricket_innings: readSeed<Row[]>("cricket_innings.json"),
+  cricket_batting: readSeed<Row[]>("cricket_batting.json"),
+  cricket_bowling: readSeed<Row[]>("cricket_bowling.json"),
+  f1_session_results: readSeed<Row[]>("f1_session_results.json"),
+  tennis_matches: readSeed<Row[]>("tennis_matches.json"),
+  tennis_sets: readSeed<Row[]>("tennis_sets.json"),
 };
 
 export function manifestSeasons(sport: SportId, competitionId: string): string[] {

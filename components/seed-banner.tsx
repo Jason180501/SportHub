@@ -10,7 +10,7 @@ export function SeedBanner() {
   }
   return (
     <p className="mb-4 border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
-      Sample seed. This is not the full history.
+      The five domestic leagues list played matches from 2015-16. Other competitions are still a sample. A stat the source did not record is an em dash.
     </p>
   );
 }

@@ -63,7 +63,9 @@ export default async function SeasonPage({
       <h1 className="text-2xl font-semibold tracking-tight">
         {title} {season}
       </h1>
-      <p className="mt-1 text-sm text-muted-foreground">{sampleCaption(entry)}</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {sampleCaption(entry, manifestSeasons(sport, competition))}
+      </p>
       <div className="mt-4">
         <SeasonChips
           sport={sport}
@@ -128,7 +130,7 @@ function MatchSeason({
   return (
     <ResultList
       caption={`${title} ${season}`}
-      columns={columnsFor(sport, false)}
+      columns={columnsFor(sport, sport === "soccer")}
       items={filtered}
       rowKey={(row) => String(row.match_id)}
       href={(row) => `${path}/${row.match_id}`}

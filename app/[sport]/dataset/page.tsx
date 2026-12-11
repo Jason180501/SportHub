@@ -81,13 +81,20 @@ export default async function DatasetPage({
       {filtered.length === 0 ? (
         <EmptyCopy sport={sport} filters={filters} />
       ) : (
-        <ResultList
-          caption={caption}
-          columns={columnsFor(sport, true)}
-          items={filtered}
-          rowKey={(row) => String(sport === "f1" ? row.result_id : row.match_id)}
-          href={(row) => detailHref(sport, row, filters)}
-        />
+        <>
+          <ResultList
+            caption={caption}
+            columns={columnsFor(sport, true)}
+            items={filtered.slice(0, 400)}
+            rowKey={(row) => String(sport === "f1" ? row.result_id : row.match_id)}
+            href={(row) => detailHref(sport, row, filters)}
+          />
+          {filtered.length > 400 ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Showing the first 400 of {filtered.length.toLocaleString("en-GB")} rows. The CSV and JSON downloads include every row in this filter.
+            </p>
+          ) : null}
+        </>
       )}
       <Downloads
         csvHref={`/${sport}/dataset/download.csv${query}`}
